@@ -1,0 +1,105 @@
+<!-- Alert Management Panel - Include in main dashboard -->
+<div class="alert-settings-panel" id="alert-settings" style="display: none;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title"><i class="fas fa-bell"></i> Alert Configuration</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Email Configuration -->
+                <div class="mb-4">
+                    <h6><i class="fas fa-envelope"></i> Email Notifications</h6>
+                    <div class="form-group mb-2">
+                        <label>Enable Email Alerts</label>
+                        <input type="checkbox" class="form-check-input" id="email-enabled">
+                    </div>
+                    <div id="email-form" style="display: none;">
+                        <input type="email" class="form-control mb-2" placeholder="Recipient email" id="alert-email">
+                        <input type="email" class="form-control mb-2" placeholder="SMTP server" id="smtp-server">
+                        <input type="password" class="form-control mb-2" placeholder="SMTP password" id="smtp-password">
+                        <button class="btn btn-primary btn-sm" onclick="testEmailAlert()">Test Email</button>
+                    </div>
+                </div>
+                
+                <!-- Slack Configuration -->
+                <div class="mb-4">
+                    <h6><i class="fab fa-slack"></i> Slack Notifications</h6>
+                    <div class="form-group mb-2">
+                        <label>Enable Slack Alerts</label>
+                        <input type="checkbox" class="form-check-input" id="slack-enabled">
+                    </div>
+                    <div id="slack-form" style="display: none;">
+                        <input type="text" class="form-control mb-2" placeholder="Webhook URL" id="slack-webhook">
+                        <button class="btn btn-primary btn-sm" onclick="testSlackAlert()">Test Slack</button>
+                    </div>
+                </div>
+                
+                <!-- Alert Rules -->
+                <div class="mb-4">
+                    <h6><i class="fas fa-cogs"></i> Alert Rules</h6>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="rule-high-confidence">
+                        <label class="form-check-label">Alert on high confidence predictions (>95%)</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="rule-anomaly">
+                        <label class="form-check-label">Alert on anomalous patterns</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="rule-ddos">
+                        <label class="form-check-label">Alert on DDoS detection</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rule-portscan">
+                        <label class="form-check-label">Alert on port scans</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="saveAlertSettings()">Save Settings</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function testEmailAlert() {
+    // Implementation for testing email
+    console.log('Testing email alert...');
+}
+
+function testSlackAlert() {
+    // Implementation for testing Slack
+    console.log('Testing Slack alert...');
+}
+
+function saveAlertSettings() {
+    const settings = {
+        email: {
+            enabled: document.getElementById('email-enabled').checked,
+            recipient: document.getElementById('alert-email').value,
+            smtp_server: document.getElementById('smtp-server').value
+        },
+        slack: {
+            enabled: document.getElementById('slack-enabled').checked,
+            webhook: document.getElementById('slack-webhook').value
+        },
+        rules: {
+            high_confidence: document.getElementById('rule-high-confidence').checked,
+            anomaly: document.getElementById('rule-anomaly').checked,
+            ddos: document.getElementById('rule-ddos').checked,
+            portscan: document.getElementById('rule-portscan').checked
+        }
+    };
+    
+    fetch('/api/alerts/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(settings)
+    }).then(r => r.json())
+      .then(data => alert('Settings saved!'))
+      .catch(e => alert('Error saving settings: ' + e));
+}
+</script>

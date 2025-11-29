@@ -1,0 +1,31 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies for Scapy
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    libpcap-dev \
+    tcpdump \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements
+COPY backend/requirements-full.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements-full.txt
+
+# Copy application files
+COPY backend ./backend
+COPY frontend ./frontend
+
+# Create directories
+RUN mkdir -p backend/models backend/pcap_files
+
+EXPOSE 5000
+
+ENV FLASK_APP=backend/app_enhanced.py
+ENV PYTHONUNBUFFERED=1
+
+CMD ["python", "-m", "flask", "run", "--host=0.0.0.0"]

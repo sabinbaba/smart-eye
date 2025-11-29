@@ -1,0 +1,38 @@
+<!-- Add new sections to the dashboard -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white d-flex justify-content-between">
+                <h5 class="mb-0"><i class="fas fa-tools"></i> Dashboard Controls</h5>
+                <div>
+                    <button class="btn btn-sm btn-warning me-2" id="export-data">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="btn btn-sm btn-danger" id="clear-traffic">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <small class="text-muted">Model Status</small>
+                        <p id="model-status" class="mb-0"><span class="badge bg-info">Loading...</span></p>
+                    </div>
+                    <div class="col-md-3">
+                        <small class="text-muted">Total Packets</small>
+                        <p id="total-packets" class="mb-0 h5">0</p>
+                    </div>
+                    <div class="col-md-3">
+                        <small class="text-muted">Malicious Detected</small>
+                        <p id="malicious-count" class="mb-0 h5 text-danger">0</p>
+                    </div>
+                    <div class="col-md-3">
+                        <small class="text-muted">Uptime</small>
+                        <p id="uptime" class="mb-0">00:00:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

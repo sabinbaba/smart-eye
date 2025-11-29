@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  ids-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile-advanced
+    container_name: ids-monitor
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - LOG_LEVEL=INFO
+      - MODEL_PATH=/app/backend/models/fnn_good_classes.h5
+      - SCALER_PATH=/app/backend/models/scaler_good_classes.pkl
+      - ENCODERS_PATH=/app/backend/models/label_encoders_good_classes.pkl
+    volumes:
+      - ./backend/models:/app/backend/models
+      - ./backend/ids_traffic.db:/app/backend/ids_traffic.db
+      - ./data:/app/data
+    networks:
+      - ids-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  # Optional: PostgreSQL for larger deployments
+  postgres:
+    image: postgres:15-alpine
+    container_name: ids-db
+    environment:
+      POSTGRES_USER: ids_user
+      POSTGRES_PASSWORD: secure_password
+      POSTGRES_DB: ids_monitoring
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ids-network
+    restart: unless-stopped
+    profiles:
+      - with-db
+
+networks:
+  ids-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
